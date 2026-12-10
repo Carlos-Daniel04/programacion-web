@@ -1,15 +1,93 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>gestor-de-proyecto-academico-gpa</title>
-  </head>
-  <body>
-    <!-- aqui va el contenido de la pagina -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPA - Gestor de Proyectos Académicos</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>GPA <small>Gestor de Proyectos Académicos</small></h1>
+    <nav aria-label="Navegación principal">
+      <button data-vista="panel">Panel principal</button>
+      <button data-vista="proyectos">Mis proyectos</button>
+      <button data-vista="crear">Crear proyecto</button>
+      <button data-vista="tareas">Mis tareas</button>
+    </nav>
+  </header>
 
-    
+  <main>
+    <!-- ===== MÓDULO 1: PANEL PRINCIPAL ===== -->
+    <section id="vista-panel" class="vista">
+      <h2>Panel principal</h2>
+      <div class="resumen">
+        <div class="dato"><strong id="res-proyectos">0</strong><span>Proyectos</span></div>
+        <div class="dato pendiente"><strong id="res-pendiente">0</strong><span>Pendientes</span></div>
+        <div class="dato proceso"><strong id="res-proceso">0</strong><span>En proceso</span></div>
+        <div class="dato completada"><strong id="res-completada">0</strong><span>Completadas</span></div>
+      </div>
+    </section>
+
+    <!-- ===== MÓDULO 2: PROYECTOS ===== -->
+    <section id="vista-proyectos" class="vista">
+      <h2>Mis proyectos</h2>
+      <label for="buscar-proyecto">Buscar proyecto por nombre</label>
+      <input type="search" id="buscar-proyecto" placeholder="Escribe un nombre...">
+      <div id="lista-proyectos" class="lista"></div>
+    </section>
+
+    <section id="vista-crear" class="vista">
+      <h2 id="titulo-form-proyecto">Crear proyecto</h2>
+      <form id="form-proyecto" novalidate>
+        <input type="hidden" id="proyecto-id">
+        <label for="proyecto-nombre">Nombre del proyecto *</label>
+        <input type="text" id="proyecto-nombre" maxlength="80">
+        <label for="proyecto-descripcion">Descripción (opcional)</label>
+        <textarea id="proyecto-descripcion" rows="3"></textarea>
+        <label for="proyecto-fecha">Fecha de entrega *</label>
+        <input type="date" id="proyecto-fecha">
+        <p class="error" id="error-proyecto" role="alert"></p>
+        <button type="submit" class="primario">Guardar proyecto</button>
+        <button type="button" id="btn-cancelar-proyecto">Cancelar</button>
+      </form>
+    </section>
+
+    <section id="vista-detalle" class="vista">
+      <button id="btn-volver">← Volver a proyectos</button>
+      <div id="info-proyecto"></div>
+
+      <!-- ===== MÓDULO 3: TAREAS (formulario dentro del detalle) ===== -->
+      <h3>Agregar tarea</h3>
+      <form id="form-tarea" novalidate>
+        <label for="tarea-nombre">Nombre de la tarea *</label>
+        <input type="text" id="tarea-nombre" maxlength="80">
+        <label for="tarea-descripcion">Descripción (opcional)</label>
+        <textarea id="tarea-descripcion" rows="2"></textarea>
+        <label for="tarea-responsable">Responsable *</label>
+        <input type="text" id="tarea-responsable" maxlength="60">
+        <label for="tarea-fecha">Fecha de entrega *</label>
+        <input type="date" id="tarea-fecha">
+        <p class="error" id="error-tarea" role="alert"></p>
+        <button type="submit" class="primario">Agregar tarea</button>
+      </form>
+      <h3>Tareas del proyecto</h3>
+      <div id="lista-tareas-proyecto" class="lista"></div>
+    </section>
+
+    <section id="vista-tareas" class="vista">
+      <h2>Mis tareas</h2>
+      <label for="filtro-estado">Filtrar por estado</label>
+      <select id="filtro-estado">
+        <option value="Todas">Todas</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En proceso">En proceso</option>
+        <option value="Completada">Completada</option>
+      </select>
+      <div id="lista-mis-tareas" class="lista"></div>
+    </section>
+  </main>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
